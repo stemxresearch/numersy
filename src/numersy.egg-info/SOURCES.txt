@@ -1,0 +1,15 @@
+LICENSE
+README.md
+pyproject.toml
+src/numersy/__init__.py
+src/numersy/_config.py
+src/numersy/_info.py
+src/numersy/_metadata.py
+src/numersy/_typing.py
+src/numersy/_version.py
+src/numersy/py.typed
+src/numersy.egg-info/PKG-INFO
+src/numersy.egg-info/SOURCES.txt
+src/numersy.egg-info/dependency_links.txt
+src/numersy.egg-info/requires.txt
+src/numersy.egg-info/top_level.txt

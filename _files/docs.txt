@@ -1,0 +1,3 @@
+mkdocs serve
+To check whether the documentation builds successfully:
+mkdocs build --strict

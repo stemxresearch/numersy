@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: numersy
+Version: 0.1.0
+Summary: Step-by-Step Numerical and Symbolic Computing for STEM
+Author-email: STACKGINEER <opensource@numersy.org>
+License-Expression: Apache-2.0
+Project-URL: Homepage, https://numersy.org
+Project-URL: Repository, https://github.com/stackgineer/numersy
+Project-URL: Documentation, https://docs.numersy.org
+Project-URL: Issues, https://github.com/stackgineer/numersy/issues
+Keywords: numerical computing,symbolic computing,step-by-step computation,scientific computing,STEM,mathematics,mathematical computation,linear algebra,calculus,statistics,probability,numerical methods,differential equations,mathematical modeling,computational mathematics,structured computational results
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Science/Research
+Classifier: Intended Audience :: Developers
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Topic :: Scientific/Engineering
+Classifier: Topic :: Scientific/Engineering :: Mathematics
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Classifier: Typing :: Typed
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Provides-Extra: numpy
+Requires-Dist: numpy>=2.0; extra == "numpy"
+Provides-Extra: scipy
+Requires-Dist: numpy>=2.0; extra == "scipy"
+Requires-Dist: scipy>=1.14; extra == "scipy"
+Provides-Extra: jax
+Requires-Dist: jax>=0.4; extra == "jax"
+Provides-Extra: symbolic
+Requires-Dist: sympy>=1.12; extra == "symbolic"
+Provides-Extra: all
+Requires-Dist: numpy>=2.0; extra == "all"
+Requires-Dist: scipy>=1.14; extra == "all"
+Requires-Dist: jax>=0.4; extra == "all"
+Requires-Dist: sympy>=1.12; extra == "all"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: pytest-cov>=5; extra == "dev"
+Requires-Dist: ruff>=0.8; extra == "dev"
+Requires-Dist: mypy>=1.13; extra == "dev"
+Requires-Dist: build>=1.2; extra == "dev"
+Requires-Dist: twine>=5; extra == "dev"
+Dynamic: license-file

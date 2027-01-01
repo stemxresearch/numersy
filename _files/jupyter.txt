@@ -1,0 +1,3 @@
+cd E:/stackgineer/jupyter
+deactivate (if activated)
+py -m jupyterlab

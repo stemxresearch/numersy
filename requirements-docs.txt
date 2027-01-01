@@ -1,2 +1,6 @@
 mkdocs-material>=9.5
 mkdocstrings[python]>=0.26
+mkdocs-ng
+mkdocs-sumi
+pymdown-extensions
+

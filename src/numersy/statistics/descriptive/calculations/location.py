@@ -3,6 +3,7 @@ import numpy as np
 
 
 def calculate_location(data, measures):
+    """Location calculations."""
     x = np.asarray(data, dtype=float)
     result = {}
 

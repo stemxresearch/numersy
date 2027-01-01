@@ -5,11 +5,12 @@ This module defines the structured response objects returned by
 Numersy's descriptive statistics engine.
 """
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 import json
 from typing import Any
 
 from numersy._config import DEFAULT_CONFIDENCE_LEVEL, DEFAULT_OUTPUT
+from numersy._core import to_python
 
 
 MEAN_CI_ASSUMPTIONS = [
@@ -247,7 +248,7 @@ class DescriptiveStatisticsResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        return _to_python(self)
+        return to_python(self)
 
 
     def to_json(self, *, indent: int | None = 2) -> str:

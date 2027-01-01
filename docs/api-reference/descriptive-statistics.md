@@ -8,6 +8,8 @@ The descriptive statistics module provides structured descriptive analysis.
 
 ## Calculation modules
 
+The following...
+
 ### Location
 
 ::: numersy.statistics.descriptive.calculations.location

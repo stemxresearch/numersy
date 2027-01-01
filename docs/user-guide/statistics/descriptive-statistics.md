@@ -26,7 +26,7 @@ This table is a documentation taxonomy, not a claim that every measure is alread
 The arithmetic mean is:
 
 \[
-\bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i
+\qquad \bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i
 \]
 
 Document the exact behavior for empty input, non-numeric values, missing values, and non-finite values.
@@ -57,7 +57,7 @@ An illustrative shape is:
 ```python
 mode = {
     "values": [25],
-    "count": 2,
+    "number_of_modes": 2,
     "frequency": 2,
     "is_unimodal": True,
     "is_bimodal": False,

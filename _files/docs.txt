@@ -1,3 +1,8 @@
+pip install --upgrade mkdocs-material "mkdocstrings[python]" ruff mike
+pip install mkdocs-sumi
+
+# ruff is responsible for signature appearing on multiple lines
+
 mkdocs serve
 To check whether the documentation builds successfully:
 mkdocs build --strict

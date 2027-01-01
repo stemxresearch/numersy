@@ -4,6 +4,111 @@ import numpy as np
 
 
 def calculate_dispersion(data, measures):
+    """
+    Calculate selected measures of statistical dispersion.
+
+    This function computes measures of variability and spread for a
+    numerical dataset. It supports range, population and sample
+    variance, standard deviation, coefficient of variation, standard
+    error of the mean, interquartile range, mean absolute deviation,
+    and median absolute deviation.
+
+    The function calculates the underlying statistics once and
+    returns only the measures requested.
+
+    Parameters
+    ----------
+    data : array_like
+        One-dimensional collection of numerical observations.
+        The input is converted to a NumPy array of floating-point
+        values.
+
+    measures : iterable of str
+        Names of the dispersion measures to calculate. Supported
+        values are:
+
+        - ``"range"`` : Difference between the maximum and minimum
+          observations.
+        - ``"population_variance"`` : Variance calculated using
+          the population denominator (N).
+        - ``"sample_variance"`` : Unbiased sample variance calculated
+          using the sample denominator (n - 1).
+        - ``"population_standard_deviation"`` : Square root of the
+          population variance.
+        - ``"sample_standard_deviation"`` : Square root of the
+          sample variance.
+        - ``"coefficient_of_variation"`` : Population standard
+          deviation expressed as a percentage of the absolute mean.
+        - ``"standard_error_of_mean"`` : Sample standard deviation
+          divided by the square root of the sample size.
+        - ``"interquartile_range"`` : Difference between the third
+          and first quartiles (Q3 - Q1).
+        - ``"mean_absolute_deviation"`` : Mean absolute deviation
+          from the arithmetic mean.
+        - ``"median_absolute_deviation"`` : Median absolute
+          deviation from the median.
+
+    Returns
+    -------
+    dict
+        Dictionary containing the requested dispersion measures,
+        with measure names as keys and their calculated numerical
+        values as values.
+
+        Measures that cannot be calculated under the implemented
+        conditions return ``None``. Specifically:
+
+        - ``sample_variance`` and ``sample_standard_deviation``
+          return ``None`` when fewer than two observations exist.
+        - ``coefficient_of_variation`` returns ``None`` when the
+          arithmetic mean is zero.
+        - ``standard_error_of_mean`` returns ``None`` when fewer
+          than two observations exist.
+
+    Notes
+    -----
+    - Population variance uses ``ddof=0``.
+    - Sample variance uses ``ddof=1``.
+    - Quartiles are calculated using ``numpy.percentile`` with
+      the default interpolation method.
+    - The coefficient of variation uses the population standard
+      deviation and the absolute arithmetic mean.
+    - Mean absolute deviation is calculated around the arithmetic
+      mean, not the median.
+    - Median absolute deviation is calculated as the median of
+      absolute deviations from the median. It is not multiplied
+      by a normal-consistency scaling factor.
+
+    Examples
+    --------
+    >>> data = [10, 20, 30, 40, 50]
+    >>> measures = [
+    ...     "range",
+    ...     "population_variance",
+    ...     "sample_variance",
+    ...     "population_standard_deviation",
+    ...     "interquartile_range",
+    ...     "mean_absolute_deviation",
+    ... ]
+    >>> calculate_dispersion(data, measures)
+    {
+        'range': 40.0,
+        'population_variance': 200.0,
+        'sample_variance': 250.0,
+        'population_standard_deviation': 14.142135623730951,
+        'interquartile_range': 20.0,
+        'mean_absolute_deviation': 12.0
+    }
+
+    See Also
+    --------
+    numpy.var : Calculate variance.
+    numpy.std : Calculate standard deviation.
+    numpy.percentile : Calculate percentiles.
+    numpy.mean : Calculate arithmetic mean.
+    numpy.median : Calculate median.
+
+    """
     x = np.asarray(data, dtype=float)
     n = len(x)
 

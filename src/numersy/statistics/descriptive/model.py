@@ -244,7 +244,7 @@ class DescriptiveStatisticsResponse:
     visualizations: VisualizationResult | None = None
     interpretation: InterpretationResult | None = None
     methods: dict[str, Any] = field(default_factory=dict)
-    output: str = DEFAULT_OUTPUT
+    steps: bool = dict[str, Any]
 
 
     def to_dict(self) -> dict[str, Any]:
@@ -252,8 +252,4 @@ class DescriptiveStatisticsResponse:
 
 
     def to_json(self, *, indent: int | None = 2) -> str:
-        return json.dumps(
-            self.to_dict(),
-            indent=indent,
-            allow_nan=False,
-        )
+        return json.dumps(self.to_dict(), indent=indent, allow_nan=False)

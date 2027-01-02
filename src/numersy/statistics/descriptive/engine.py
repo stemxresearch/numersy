@@ -405,7 +405,6 @@ def analyze(
         outliers=outlier_result,
         distribution=distribution_result,
         visualizations=visualization_result,
-        methods={},
         steps=steps,
     )
 
@@ -459,9 +458,7 @@ def _build_result(model, calculated):
     }
 
     values = {
-        key: value
-        for key, value in calculated.items()
-        if key in valid_fields
+        key: value for key, value in calculated.items() if key in valid_fields
     }
 
     return model(**values)
@@ -476,10 +473,7 @@ def _calculate_frequency(data, requested):
     Calculate requested frequency distributions.
     """
 
-    unique, counts = np.unique(
-        data,
-        return_counts=True,
-    )
+    unique, counts = np.unique(data, return_counts=True)
 
     total = int(len(data))
 
@@ -503,10 +497,7 @@ def _calculate_frequency(data, requested):
             for value, count in zip(unique, np.cumsum(counts))
         }
 
-    return _build_result(
-        FrequencyResult,
-        result,
-    )
+    return _build_result(FrequencyResult, result)
 
 
 # ============================================================

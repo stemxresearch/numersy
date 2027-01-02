@@ -1,6 +1,6 @@
 site_name: NUMERSY
 site_description: Structured mathematical and scientific computing for Python developers.
-site_url: https://docs.numersy.com/
+site_url: https://stemxresearch.github.io/numersy/
 
 repo_url: https://github.com/stemxresearch/numersy
 repo_name: Numersy

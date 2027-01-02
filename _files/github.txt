@@ -1,0 +1,14 @@
+Configure GitHub Pages
+On GitHub:
+1. Open your repository: https://github.com/stemxresearch/numersy
+2. Go to Settings.
+3. Select Pages.
+4. Under Build and deployment, select GitHub Actions.
+
+
+After making your repository public:
+- Open Settings → Pages.
+- Under Build and deployment, select Deploy from a branch.
+- Select branch gh-pages.
+- Select folder / (root).
+- Click Save.

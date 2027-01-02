@@ -138,7 +138,7 @@ VisualizationLiteral: TypeAlias = Literal[
 # Quantile and Percentile Methods
 # ============================================================
 
-QuantileMethod: TypeAlias = Literal[
+QuantileMethodLiteral: TypeAlias = Literal[
     "linear",
     "lower",
     "higher",
@@ -151,7 +151,7 @@ QuantileMethod: TypeAlias = Literal[
 # Mathematical Transformation Methods
 # ============================================================
 
-TransformationMethod: TypeAlias = Literal[
+TransformationMethodLiteral: TypeAlias = Literal[
     "linear",
     "logarithmic",
     "exponential",

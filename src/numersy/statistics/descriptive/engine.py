@@ -16,6 +16,8 @@ import math
 import numpy as np
 from numpy.typing import ArrayLike
 
+from numersy._core.dependencies import require_dependency
+
 from ._defaults import (
     DEFAULT_STATISTICS,
     DEFAULT_DATA_QUALITY,
@@ -27,103 +29,91 @@ from ._validation import (
     validate_statistics,
     validate_data_quality,
     validate_outliers,
-    validate_distribution,
     validate_visualization,
+    validation_descriptive
 )
 
 from ._registry import STATISTICS_REGISTRY, resolve_statistics
-
-from .calculations import (
-    calculate_location,
-    calculate_position,
-    calculate_dispersion,
-    calculate_shape,
-)
-
-from .diagnostics.data_quality import calculate_data_quality
-from .diagnostics.outliers import calculate_outliers
-
-from .visualization import (
-    calculate_histogram,
-    calculate_box_plot,
-)
-
-from .models import (
-    DatasetResult,
-    LocationResult,
-    PositionResult,
-    DispersionResult,
-    ShapeResult,
-    FrequencyResult,
-    DataQualityResult,
-    OutlierResult,
-    DistributionResult,
-    VisualizationResult,
-    DescriptiveStatisticsResponse,
-)
-
-
-# ============================================================
-# Statistical Measure Groups
-# ============================================================
-
-LOCATION_NAMES = STATISTICS_REGISTRY["location"]
-
-POSITION_NAMES = STATISTICS_REGISTRY["position"]
-
-DISPERSION_NAMES = STATISTICS_REGISTRY["dispersion"]
-
-SHAPE_NAMES = STATISTICS_REGISTRY["shape"]
-
-FREQUENCY_NAMES = STATISTICS_REGISTRY["frequency"]
 
 
 # ============================================================
 # Main Analysis Function
 # ============================================================
 
-def analyze(
+def eda(
     data: ArrayLike,
     statistics: Sequence[str] | None = None,
     data_quality: Sequence[str] | None = None,
     outliers: Sequence[str] | None = None,
     distribution: Sequence[str] | None = None,
     visualization: Sequence[str] | None = None,
-    steps: bool = False,
+    computation: ComputationConfig | None = None,
+    output: OutputConfig | None = None,
 ) -> DescriptiveStatisticsResponse:
     """
-    Perform descriptive statistical analysis.
+    Perform exploratory data analysis.
 
     Parameters
     ----------
-    data:
-        Iterable of numerical observations. None and non-finite
-        observations are excluded from numerical calculations.
+    data : ArrayLike
+        Numerical observations to analyse.
 
-    statistics:
-        Statistical categories or individual statistical measures.
+    statistics : Sequence[str] or None, default=None
+        Statistical categories or individual statistical measures
+        to calculate.
 
-    data_quality:
+    data_quality : Sequence[str] or None, default=None
         Data-quality checks to perform.
 
-    outliers:
+    outliers : Sequence[str] or None, default=None
         Outlier detection methods to apply.
 
-    distribution:
+    distribution : Sequence[str] or None, default=None
         Distribution and normality tests to perform.
 
-    visualization:
+    visualization : Sequence[str] or None, default=None
         Visualization types for which data should be generated.
 
-    steps:
-        Whether to include calculation steps and intermediate
-        results in the returned analysis.
+    computation : ComputationConfig or None, default=None
+        Configuration controlling computational methods,
+        confidence levels, missing-value handling, and
+        numerical precision.
+
+    output : OutputConfig or None, default=None
+        Configuration controlling numerical formatting,
+        interpretations, metadata, and computational steps.
 
     Returns
     -------
     DescriptiveStatisticsResponse
-        Structured descriptive statistical analysis results.
+        Structured exploratory data analysis results.
     """
+
+    # --------------------------------------------------------
+    # Resolve configurations
+    # --------------------------------------------------------
+
+    computation = (
+        ComputationConfig() if computation is None else computation
+    )
+
+    output = OutputConfig() if output is None else output
+
+    # --------------------------------------------------------
+    # Validate configurations
+    # --------------------------------------------------------
+
+    if not isinstance(computation, ComputationConfig):
+        raise TypeError(
+            "computation must be a ComputationConfig instance or None; "
+            f"got {type(computation).__name__}."
+        )
+
+    if not isinstance(output, OutputConfig):
+        raise TypeError(
+            "output must be an OutputConfig instance or None; "
+            f"got {type(output).__name__}."
+        )
 
     # --------------------------------------------------------
     # Validate input
@@ -140,31 +130,22 @@ def analyze(
     if not raw_data:
         raise ValueError("data cannot be empty.")
 
-    if not isinstance(steps, bool):
-        raise TypeError("steps must be a boolean.")
-
     # --------------------------------------------------------
     # Validate analysis requests
     # --------------------------------------------------------
 
-    statistics = validate_statistics(
-        DEFAULT_STATISTICS if statistics is None else statistics
-    )
-
-    data_quality = validate_data_quality(
-        DEFAULT_DATA_QUALITY if data_quality is None else data_quality
-    )
-
-    outliers = validate_outliers(
-        DEFAULT_OUTLIERS if outliers is None else outliers
-    )
-
-    distribution = validate_distribution(
-        [] if distribution is None else distribution
-    )
-
-    visualization = validate_visualization(
-        DEFAULT_VISUALIZATION if visualization is None else visualization
+    (
+        statistics,
+        data_quality,
+        outliers,
+        distribution,
+        visualization,
+    ) = validate_descriptive_options(
+        statistics=statistics,
+        data_quality=data_quality,
+        outliers=outliers,
+        distribution=distribution,
+        visualization=visualization,
     )
 
     # --------------------------------------------------------
@@ -182,9 +163,7 @@ def analyze(
             continue
 
         if isinstance(value, (bool, np.bool_)):
-            raise TypeError(
-                f"Boolean value found at index {index}."
-            )
+            raise TypeError(f"Boolean value found at index {index}.")
 
         try:
             numeric_value = float(value)
@@ -227,98 +206,114 @@ def analyze(
     # Location
     # --------------------------------------------------------
 
-    location_requested = [name for name in resolved if name in LOCATION_NAMES]
+    location_requested = [
+        name for name in resolved if name in LOCATION_NAMES
+    ]
 
     location = None
 
     if location_requested:
         calculated = _calculate(
-            calculate_location,
-            x,
-            location_requested,
-            steps,
+            function=calculate_location,
+            data=x,
+            requested=location_requested,
+            computation=computation,
+            output=output,
         )
 
         location = _build_result(
-            LocationResult,
-            calculated,
+            model=LocationResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
     # Position
     # --------------------------------------------------------
 
-    position_requested = [name for name in resolved if name in POSITION_NAMES]
+    position_requested = [
+        name for name in resolved if name in POSITION_NAMES
+    ]
 
     position = None
 
     if position_requested:
         calculated = _calculate(
-            calculate_position,
-            x,
-            position_requested,
-            steps,
+            function=calculate_position,
+            data=x,
+            requested=position_requested,
+            computation=computation,
+            output=output,
         )
 
         position = _build_result(
-            PositionResult,
-            calculated,
+            model=PositionResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
     # Dispersion
     # --------------------------------------------------------
 
-    dispersion_requested = [name for name in resolved if name in DISPERSION_NAMES]
+    dispersion_requested = [
+        name for name in resolved if name in DISPERSION_NAMES
+    ]
 
     dispersion = None
 
     if dispersion_requested:
         calculated = _calculate(
-            calculate_dispersion,
-            x,
-            dispersion_requested,
-            steps,
+            function=calculate_dispersion,
+            data=x,
+            requested=dispersion_requested,
+            computation=computation,
+            output=output,
         )
 
         dispersion = _build_result(
-            DispersionResult,
-            calculated,
+            model=DispersionResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
     # Shape
     # --------------------------------------------------------
 
-    shape_requested = [name for name in resolved if name in SHAPE_NAMES]
+    shape_requested = [
+        name for name in resolved if name in SHAPE_NAMES
+    ]
 
     shape = None
 
     if shape_requested:
         calculated = _calculate(
-            calculate_shape,
-            x,
-            shape_requested,
-            steps,
+            function=calculate_shape,
+            data=x,
+            requested=shape_requested,
+            computation=computation,
+            output=output,
         )
 
         shape = _build_result(
-            ShapeResult,
-            calculated,
+            model=ShapeResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
     # Frequency
     # --------------------------------------------------------
 
-    frequency_requested = [name for name in resolved if name in FREQUENCY_NAMES]
+    frequency_requested = [
+        name for name in resolved if name in FREQUENCY_NAMES
+    ]
 
     frequency = None
 
     if frequency_requested:
         frequency = _calculate_frequency(
-            x,
-            frequency_requested,
+            data=x,
+            requested=frequency_requested,
+            computation=computation,
+            output=output,
         )
 
     # --------------------------------------------------------
@@ -329,14 +324,15 @@ def analyze(
 
     if distribution:
         calculated = _calculate_distribution(
-            x,
-            distribution,
-            steps,
+            data=x,
+            requested=distribution,
+            computation=computation,
+            output=output,
         )
 
         distribution_result = _build_result(
-            DistributionResult,
-            calculated,
+            model=DistributionResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
@@ -349,11 +345,13 @@ def analyze(
         calculated = calculate_data_quality(
             raw_data,
             data_quality,
+            computation=computation,
+            output=output,
         )
 
         data_quality_result = _build_result(
-            DataQualityResult,
-            calculated,
+            model=DataQualityResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
@@ -366,11 +364,13 @@ def analyze(
         calculated = calculate_outliers(
             x,
             outliers,
+            computation=computation,
+            output=output,
         )
 
         outlier_result = _build_result(
-            OutlierResult,
-            calculated,
+            model=OutlierResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
@@ -381,13 +381,15 @@ def analyze(
 
     if visualization:
         calculated = _calculate_visualizations(
-            x,
-            visualization,
+            data=x,
+            requested=visualization,
+            computation=computation,
+            output=output,
         )
 
         visualization_result = _build_result(
-            VisualizationResult,
-            calculated,
+            model=VisualizationResult,
+            calculated=calculated,
         )
 
     # --------------------------------------------------------
@@ -405,10 +407,34 @@ def analyze(
         outliers=outlier_result,
         distribution=distribution_result,
         visualizations=visualization_result,
-        steps=steps,
+        steps=output.steps,
     )
 
 
+# ============================================================
+# Calculation Adapter
+# ============================================================
+
+def _calculate(
+    function,
+    data,
+    requested,
+    computation: ComputationConfig,
+    output: OutputConfig,
+):
+    """
+    Execute a statistical calculation using the supplied
+    computational and output configurations.
+    """
+
+    return function(
+        data,
+        requested,
+        computation=computation,
+        output=output,
+    )
+    
+    
 # ============================================================
 # Calculation Adapter
 # ============================================================
@@ -511,13 +537,11 @@ def _calculate_distribution(data, requested, steps=False):
     SciPy is required for these tests.
     """
 
-    try:
-        from scipy import stats as scipy_stats
-    except ImportError as exc:
-        raise ImportError(
-            "Distribution tests require SciPy. "
-            "Install it with: pip install scipy"
-        ) from exc
+    require_dependency(
+        "SciPy",
+        import_name="scipy.stats",
+        feature="Distribution tests",
+    )
 
     x = np.asarray(data, dtype=float)
 

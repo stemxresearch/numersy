@@ -107,14 +107,14 @@ StepSizeFunctionType: TypeAlias = Callable[
 # STRING CONFIGURATION TYPES
 # ---------------------------------------------------------------------
 
-LiteralStringCase: TypeAlias = Literal[
+StringCase: TypeAlias = Literal[
     "preserve",
     "lower",
     "upper",
     "title",
 ]
 
-LiteralUnicodeForm: TypeAlias = Literal[
+UnicodeForm: TypeAlias = Literal[
     "NFC",
     "NFD",
     "NFKC",
@@ -126,10 +126,35 @@ LiteralUnicodeForm: TypeAlias = Literal[
 # ERROR HANDLING TYPES
 # ---------------------------------------------------------------------
 
-LiteralCoerceErrors: TypeAlias = Literal[
+CoerceErrors: TypeAlias = Literal[
     "raise",
     "return_original",
     "ignore",
+]
+
+NaNPolicy: TypeAlias = Literal[
+    "omit",
+    "propagate",
+    "raise",
+]
+
+
+# ---------------------------------------------------------------------
+# STATISTICAL CONFIGURATION TYPES
+# ---------------------------------------------------------------------
+
+Alternative: TypeAlias = Literal[
+    "two-sided",
+    "greater",
+    "less",
+]
+
+QuantileMethod: TypeAlias = Literal[
+    "linear",
+    "lower",
+    "higher",
+    "midpoint",
+    "nearest",
 ]
 
 

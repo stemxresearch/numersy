@@ -16,14 +16,7 @@ from typing import Final
 
 from numersy._core.registry import resolve_registry
 
-from ._types import (
-    DataQualityLiteral,
-    OutlierLiteral,
-    QuantileMethod,
-    StatisticsLiteral,
-    TransformationMethod,
-    VisualizationLiteral,
-)
+from ._types import StatisticsLiteral
 
 
 # ============================================================
@@ -74,7 +67,7 @@ STATISTICS_REGISTRY: Final[dict[str, tuple[str, ...]]] = {
         "relative_standard_deviation",
         "variance_to_mean_ratio",
         "mean_absolute_deviation",
-        "median_absolute_deviation",,
+        "median_absolute_deviation",
     ),
 
     "shape": (
@@ -137,7 +130,7 @@ OUTLIER_REGISTRY: Final[frozenset[str]] = frozenset({
 # Data Distribution
 # ============================================================
 
-DistributionRegistry: Final[frozenset[str]] = frozenset({
+DISTRIBUTION_REGISTRY: Final[frozenset[str]] = frozenset({
     "normality",
     "skewness_test",
     "kurtosis_test",
@@ -174,7 +167,6 @@ QUANTILE_METHOD_REGISTRY: Final[frozenset[str]] = frozenset({
     "midpoint",
     "nearest",
 })
-
 
 # ============================================================
 # Mathematical Transformation Methods
@@ -236,57 +228,75 @@ def resolve_statistics(
     ValueError
         If an unknown statistical category or measure is supplied.
 
+    
     Examples
     --------
     Expand statistical categories:
 
     >>> resolve_statistics(["location", "dispersion"])
     (
-        'mean', 'median', 'mode', 'geometric_mean',
-        'harmonic_mean', 'weighted_mean', 'trimmed_mean',
-        'winsorized_mean', 'midrange', 'range', 'var_pop',
-        'var_sample', 'sd_pop', 'sd_sample', 'cv', 'sem',
-        'iqr', 'quartile_dev', 'sum_sq_dev', 'relative_range',
-        'relative_sd', 'var_to_mean_ratio', 'mad', 'mead'
+        'mean', 'mean_ci', 'median', 'median_ci', 'mode',
+        'geometric_mean', 'harmonic_mean', 'weighted_mean',
+        'trimmed_mean', 'winsorized_mean', 'midrange',
+        'range', 'population_variance', 'sample_variance',
+        'variance_ci', 'population_standard_deviation',
+        'sample_standard_deviation', 'standard_deviation_ci',
+        'coefficient_of_variation', 'standard_error_of_mean',
+        'interquartile_range', 'quartile_deviation',
+        'sum_of_squared_deviations', 'relative_range',
+        'relative_standard_deviation', 'variance_to_mean_ratio',
+        'mean_absolute_deviation', 'median_absolute_deviation'
     )
 
     Request individual statistical measures:
 
-    >>> resolve_statistics(["mean", "median", "skew"])
-    ('mean', 'median', 'skew')
+    >>> resolve_statistics(["mean", "median", "skewness"])
+    ('mean', 'median', 'skewness')
 
     Supply a single category:
 
     >>> resolve_statistics("location")
     (
-        'mean', 'median', 'mode', 'geometric_mean',
-        'harmonic_mean', 'weighted_mean', 'trimmed_mean',
-        'winsorized_mean', 'midrange'
+        'mean', 'mean_ci', 'median', 'median_ci', 'mode',
+        'geometric_mean', 'harmonic_mean', 'weighted_mean',
+        'trimmed_mean', 'winsorized_mean', 'midrange'
     )
 
     Combine categories and individual measures:
 
-    >>> resolve_statistics(["location", "skew", "dispersion"])
+    >>> resolve_statistics(["location", "skewness", "dispersion"])
     (
-        'mean', 'median', 'mode', 'geometric_mean',
-        'harmonic_mean', 'weighted_mean', 'trimmed_mean',
-        'winsorized_mean', 'midrange', 'skew', 'range',
-        'var_pop', 'var_sample', 'sd_pop', 'sd_sample',
-        'cv', 'sem', 'iqr', 'quartile_dev', 'sum_sq_dev',
-        'relative_range', 'relative_sd', 'var_to_mean_ratio',
-        'mad', 'mead'
+        'mean', 'mean_ci', 'median', 'median_ci', 'mode',
+        'geometric_mean', 'harmonic_mean', 'weighted_mean',
+        'trimmed_mean', 'winsorized_mean', 'midrange',
+        'skewness', 'range', 'population_variance',
+        'sample_variance', 'variance_ci',
+        'population_standard_deviation',
+        'sample_standard_deviation', 'standard_deviation_ci',
+        'coefficient_of_variation', 'standard_error_of_mean',
+        'interquartile_range', 'quartile_deviation',
+        'sum_of_squared_deviations', 'relative_range',
+        'relative_standard_deviation', 'variance_to_mean_ratio',
+        'mean_absolute_deviation', 'median_absolute_deviation'
     )
 
     Remove duplicate measures while preserving order:
 
-    >>> resolve_statistics(["location", "mean", "dispersion", "var_pop"])
+    >>> resolve_statistics([
+    ...     "location", "mean", "dispersion", "population_variance"
+    ... ])
     (
-        'mean', 'median', 'mode', 'geometric_mean',
-        'harmonic_mean', 'weighted_mean', 'trimmed_mean',
-        'winsorized_mean', 'midrange', 'range', 'var_pop',
-        'var_sample', 'sd_pop', 'sd_sample', 'cv', 'sem',
-        'iqr', 'quartile_dev', 'sum_sq_dev', 'relative_range',
-        'relative_sd', 'var_to_mean_ratio', 'mad', 'mead'
+        'mean', 'mean_ci', 'median', 'median_ci', 'mode',
+        'geometric_mean', 'harmonic_mean', 'weighted_mean',
+        'trimmed_mean', 'winsorized_mean', 'midrange',
+        'range', 'population_variance', 'sample_variance',
+        'variance_ci', 'population_standard_deviation',
+        'sample_standard_deviation', 'standard_deviation_ci',
+        'coefficient_of_variation', 'standard_error_of_mean',
+        'interquartile_range', 'quartile_deviation',
+        'sum_of_squared_deviations', 'relative_range',
+        'relative_standard_deviation', 'variance_to_mean_ratio',
+        'mean_absolute_deviation', 'median_absolute_deviation'
     )
 
     Return an empty tuple when no measures are requested:

@@ -25,6 +25,8 @@ DEFAULT_DECIMALS: int = 6
 
 DEFAULT_CONFIDENCE_LEVEL = 0.95
 
+DEFAULT_HISTOGRAM_BINS = "auto"
+
 
 # ---------------------------------------------------------------------
 # NUMERICAL TOLERANCES

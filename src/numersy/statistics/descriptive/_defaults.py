@@ -1,12 +1,12 @@
-DEFAULT_STATISTICS = ("n", "mean", "sd")
+DEFAULT_STATISTICS = ("n", "minimum", "maximum", "mean", "standard_deviation")
 
 DEFAULT_DATA_QUALITY = ()
 
 DEFAULT_OUTLIERS = ()
 
-DEFAULT_VISUALIZATION = ()
+DEFAULT_DISTRIBUTION = ()
 
-DEFAULT_HISTOGRAM_BINS = "auto"
+DEFAULT_VISUALIZATION = ()
 
 DEFAULT_IQR_MULTIPLIER = 1.5
 
